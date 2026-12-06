@@ -34,4 +34,11 @@ public class EquipementController {
     public void delete(@PathVariable Long id) {
         equipementService.deleteEquipement(id);
     }
+
+    // --- Spring Data JPA Keywords ---
+
+    @GetMapping("/rechercher")
+    public List<Equipement> rechercherParLibelle(@RequestParam String libelle) {
+        return equipementService.rechercherEquipementsParLibelle(libelle);
+    }
 }

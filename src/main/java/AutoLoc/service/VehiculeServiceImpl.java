@@ -1,12 +1,16 @@
 package AutoLoc.service;
 
+import AutoLoc.domain.CategorieVehicle;
 import AutoLoc.domain.Equipement;
+import AutoLoc.domain.StatutVehicle;
 import AutoLoc.domain.Vehicle;
+import AutoLoc.dto.VehiculeDTO;
 import AutoLoc.repository.EquipementRepository;
 import AutoLoc.repository.VehiculeRepository;
 import jakarta.transaction.Transactional;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
+import java.math.BigDecimal;
 import java.util.List;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -102,5 +106,32 @@ public class VehiculeServiceImpl implements IVehiculeService {
             return vehiculeRepository.save(v);
         }
         return null;
+    }
+
+    // --- Spring Data JPA Keywords ---
+
+    @Override
+    public long compterVehiculesParVilleEtTarif(String ville, BigDecimal min, BigDecimal max) {
+        return vehiculeRepository.countByAgence_VilleIgnoreCaseAndTarifJournalierBetween(ville, min, max);
+    }
+
+    @Override
+    public List<VehiculeDTO> afficherVehiculesParStatutEtCategorie(StatutVehicle statut, CategorieVehicle categorie) {
+        return vehiculeRepository.findByStatutAndCategorieOrderByTarifJournalierDesc(statut, categorie);
+    }
+
+    @Override
+    public List<Vehicle> rechercherParMarque(String marque) {
+        return vehiculeRepository.findByMarqueContaining(marque);
+    }
+
+    @Override
+    public List<Vehicle> rechercherParTarifSuperieur(BigDecimal tarif) {
+        return vehiculeRepository.findByTarifJournalierGreaterThanOrderByTarifJournalierDesc(tarif);
+    }
+
+    @Override
+    public List<Vehicle> rechercherParVilleEtStatut(String ville, StatutVehicle statut) {
+        return vehiculeRepository.findByAgenceVilleAndStatut(ville, statut);
     }
 }

@@ -1,6 +1,8 @@
 package AutoLoc.controller;
 
 import AutoLoc.domain.Employee;
+import AutoLoc.domain.RoleEmployee;
+import AutoLoc.dto.EmployeeDTO;
 import AutoLoc.service.IEmployeeService;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.AllArgsConstructor;
@@ -37,5 +39,17 @@ public class EmployeeController {
     @PutMapping("/affecter/{idEmploye}/{idAgence}")
     public Employee affecter(@PathVariable Long idEmploye, @PathVariable Long idAgence) {
         return employeeService.affecterEmploye(idEmploye, idAgence);
+    }
+
+    // --- Spring Data JPA Keywords ---
+
+    @GetMapping("/exists/ville-role")
+    public boolean existeParVilleEtRole(@RequestParam String ville, @RequestParam RoleEmployee role) {
+        return employeeService.existeEmployeParVilleEtRole(ville, role);
+    }
+
+    @GetMapping("/dto/agence/{idAgence}")
+    public List<EmployeeDTO> afficherParAgence(@PathVariable Long idAgence) {
+        return employeeService.afficherEmployesParAgence(idAgence);
     }
 }

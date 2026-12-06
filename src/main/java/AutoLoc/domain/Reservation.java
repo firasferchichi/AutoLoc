@@ -1,6 +1,7 @@
 package AutoLoc.domain;
 
 import jakarta.persistence.*;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import lombok.*;
 import java.time.LocalDate;
 
@@ -31,6 +32,7 @@ public class Reservation {
     @JoinColumn(name = "vehicule_id")
     private Vehicle  vehicule;
 
+    @JsonIgnore // côté inverse : évite la boucle JSON infinie
     @OneToOne(mappedBy = "reservation", fetch = FetchType.LAZY)
     private Contrat contrat;
 }

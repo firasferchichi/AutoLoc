@@ -2,6 +2,7 @@ package AutoLoc.service;
 
 import AutoLoc.domain.Agence;
 import AutoLoc.domain.Vehicle;
+import AutoLoc.dto.AgenceDTO;
 import AutoLoc.repository.AgenceRepository;
 import AutoLoc.repository.VehiculeRepository;
 import lombok.AllArgsConstructor;
@@ -69,5 +70,12 @@ public class AgenceServiceImpl implements IAgenceService {
             }
         }
         return savedAgence;
+    }
+
+    // --- Spring Data JPA Keywords ---
+
+    @Override
+    public List<AgenceDTO> afficherAgencesParVille(String ville) {
+        return agenceRepository.findByVilleStartingWithIgnoreCase(ville);
     }
 }

@@ -1,6 +1,7 @@
 package AutoLoc.domain;
 
 import jakarta.persistence.*;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import lombok.*;
 import java.util.List;
 
@@ -16,6 +17,7 @@ public class Equipement {
     private String libelle;
 
     // --- Association ---
+    @JsonIgnore // côté inverse : évite la boucle JSON infinie
     @ManyToMany(mappedBy = "equipements", fetch = FetchType.LAZY)
     private List<Vehicle> vehicules;
 }

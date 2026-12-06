@@ -1,6 +1,7 @@
 package AutoLoc.domain;
 
 import jakarta.persistence.*;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import lombok.*;
 import java.time.LocalDate;
 import java.util.List;
@@ -32,6 +33,7 @@ public class Client {
     private LocalDate dateInscription;
 
     // --- Association ---
+    @JsonIgnore // côté inverse : évite la boucle JSON infinie
     @OneToMany(mappedBy = "client", cascade = CascadeType.PERSIST, fetch = FetchType.LAZY)
     private List<Reservation> reservations;
 }

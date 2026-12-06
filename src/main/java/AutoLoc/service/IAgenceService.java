@@ -1,6 +1,7 @@
 package AutoLoc.service;
 
 import AutoLoc.domain.Agence;
+import AutoLoc.dto.AgenceDTO;
 import java.util.List;
 
 public interface IAgenceService {
@@ -12,4 +13,7 @@ public interface IAgenceService {
 
     // Méthode pour le Scénario 2
     Agence ajouterAgenceEtAffecterVehicules(Agence agence);
+
+    // Spring Data JPA Keywords
+    List<AgenceDTO> afficherAgencesParVille(String ville);
 }

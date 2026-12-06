@@ -1,6 +1,7 @@
 package AutoLoc.controller;
 
 import AutoLoc.domain.Agence;
+import AutoLoc.dto.AgenceDTO;
 import AutoLoc.service.IAgenceService;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.AllArgsConstructor;
@@ -31,5 +32,12 @@ public class AgenceController {
     @PostMapping("/addWithVehicules")
     public Agence addWithVehicules(@RequestBody Agence agence) {
         return agenceService.ajouterAgenceEtAffecterVehicules(agence);
+    }
+
+    // --- Spring Data JPA Keywords ---
+
+    @GetMapping("/dto/ville")
+    public List<AgenceDTO> afficherParVille(@RequestParam String ville) {
+        return agenceService.afficherAgencesParVille(ville);
     }
 }

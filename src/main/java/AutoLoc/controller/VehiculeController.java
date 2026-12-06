@@ -1,9 +1,13 @@
 package AutoLoc.controller;
 
+import AutoLoc.domain.CategorieVehicle;
+import AutoLoc.domain.StatutVehicle;
 import AutoLoc.domain.Vehicle;
+import AutoLoc.dto.VehiculeDTO;
 import AutoLoc.service.IVehiculeService;
 import lombok.AllArgsConstructor;
 import org.springframework.web.bind.annotation.*;
+import java.math.BigDecimal;
 import java.util.List;
 
 @RestController
@@ -45,5 +49,36 @@ public class VehiculeController {
     @PutMapping("/desaffecterEquipement/{idVehicule}/{idEquipement}")
     public Vehicle desaffecterEquipement(@PathVariable Long idVehicule, @PathVariable Long idEquipement) {
         return vehiculeService.desaffecterEquipement(idVehicule, idEquipement);
+    }
+
+    // --- Spring Data JPA Keywords ---
+
+    @GetMapping("/count/ville-tarif")
+    public long compterParVilleEtTarif(@RequestParam String ville,
+                                       @RequestParam BigDecimal min,
+                                       @RequestParam BigDecimal max) {
+        return vehiculeService.compterVehiculesParVilleEtTarif(ville, min, max);
+    }
+
+    @GetMapping("/dto/statut-categorie")
+    public List<VehiculeDTO> afficherParStatutEtCategorie(@RequestParam StatutVehicle statut,
+                                                         @RequestParam CategorieVehicle categorie) {
+        return vehiculeService.afficherVehiculesParStatutEtCategorie(statut, categorie);
+    }
+
+    @GetMapping("/search/marque")
+    public List<Vehicle> rechercherParMarque(@RequestParam String marque) {
+        return vehiculeService.rechercherParMarque(marque);
+    }
+
+    @GetMapping("/search/tarif")
+    public List<Vehicle> rechercherParTarif(@RequestParam BigDecimal tarif) {
+        return vehiculeService.rechercherParTarifSuperieur(tarif);
+    }
+
+    @GetMapping("/search/ville-statut")
+    public List<Vehicle> rechercherParVilleEtStatut(@RequestParam String ville,
+                                                    @RequestParam StatutVehicle statut) {
+        return vehiculeService.rechercherParVilleEtStatut(ville, statut);
     }
 }

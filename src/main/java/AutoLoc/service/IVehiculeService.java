@@ -1,6 +1,10 @@
 package AutoLoc.service;
 
+import AutoLoc.domain.CategorieVehicle;
+import AutoLoc.domain.StatutVehicle;
 import AutoLoc.domain.Vehicle;
+import AutoLoc.dto.VehiculeDTO;
+import java.math.BigDecimal;
 import java.util.List;
 
 public interface IVehiculeService {
@@ -11,4 +15,11 @@ public interface IVehiculeService {
     void supprimerVehicule(Long id);
     Vehicle affecterEquipement(Long idVehicule, Long idEquipement);
     Vehicle desaffecterEquipement(Long idVehicule, Long idEquipement);
+
+    // Spring Data JPA Keywords
+    long compterVehiculesParVilleEtTarif(String ville, BigDecimal min, BigDecimal max);
+    List<VehiculeDTO> afficherVehiculesParStatutEtCategorie(StatutVehicle statut, CategorieVehicle categorie);
+    List<Vehicle> rechercherParMarque(String marque);
+    List<Vehicle> rechercherParTarifSuperieur(BigDecimal tarif);
+    List<Vehicle> rechercherParVilleEtStatut(String ville, StatutVehicle statut);
 }

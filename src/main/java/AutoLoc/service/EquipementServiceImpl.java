@@ -31,4 +31,9 @@ public class EquipementServiceImpl implements IEquipementService {
     public void deleteEquipement(Long id) {
         equipementRepository.deleteById(id);
     }
+
+    @Override
+    public List<Equipement> rechercherEquipementsParLibelle(String libelle) {
+        return equipementRepository.findByLibelleContainingIgnoreCase(libelle);
+    }
 }

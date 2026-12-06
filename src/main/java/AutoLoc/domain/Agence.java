@@ -1,10 +1,13 @@
 package AutoLoc.domain;
 
 import jakarta.persistence.*;
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import lombok.*;
 import java.util.List;
 
 @Entity
+@JsonIgnoreProperties({"hibernateLazyInitializer", "handler"}) // proxy LAZY de Vehicle.agence / Employee.agence
 @Table(name = "agence")
 @Getter @Setter @NoArgsConstructor @AllArgsConstructor
 public class Agence {
@@ -25,9 +28,11 @@ public class Agence {
     private String telephone;
 
     // --- Associations ---
+    @JsonIgnore // côté inverse : évite la boucle JSON infinie
     @OneToMany(mappedBy = "agence", fetch = FetchType.LAZY)
     private List<Vehicle> vehicules;
 
+    @JsonIgnore // côté inverse : évite la boucle JSON infinie
     @OneToMany(mappedBy = "agence", fetch = FetchType.LAZY)
     private List<Employee> employes;
 }

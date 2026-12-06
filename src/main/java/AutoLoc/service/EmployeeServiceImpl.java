@@ -2,6 +2,8 @@ package AutoLoc.service;
 
 import AutoLoc.domain.Employee;
 import AutoLoc.domain.Agence;
+import AutoLoc.domain.RoleEmployee;
+import AutoLoc.dto.EmployeeDTO;
 import AutoLoc.repository.EmployeeRepository;
 import AutoLoc.repository.AgenceRepository;
 import lombok.AllArgsConstructor;
@@ -64,5 +66,17 @@ public class EmployeeServiceImpl implements IEmployeeService {
             return employeeRepository.save(employe);
         }
         return null;
+    }
+
+    // --- Spring Data JPA Keywords ---
+
+    @Override
+    public boolean existeEmployeParVilleEtRole(String ville, RoleEmployee role) {
+        return employeeRepository.existsByAgence_VilleIgnoreCaseAndRole(ville, role);
+    }
+
+    @Override
+    public List<EmployeeDTO> afficherEmployesParAgence(Long idAgence) {
+        return employeeRepository.findByAgence_IdAgenceOrderByNomAsc(idAgence);
     }
 }
