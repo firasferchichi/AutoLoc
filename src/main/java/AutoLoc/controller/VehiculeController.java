@@ -3,6 +3,7 @@ package AutoLoc.controller;
 import AutoLoc.domain.CategorieVehicle;
 import AutoLoc.domain.StatutVehicle;
 import AutoLoc.domain.Vehicle;
+import AutoLoc.dto.VehicleInfoDTO;
 import AutoLoc.dto.VehiculeDTO;
 import AutoLoc.service.IVehiculeService;
 import lombok.AllArgsConstructor;
@@ -80,5 +81,22 @@ public class VehiculeController {
     public List<Vehicle> rechercherParVilleEtStatut(@RequestParam String ville,
                                                     @RequestParam StatutVehicle statut) {
         return vehiculeService.rechercherParVilleEtStatut(ville, statut);
+    }
+
+    // ===== JPQL =====
+
+    @GetMapping("/jpql/categorie")
+    public List<Vehicle> findVehiculesByCategorieOrderByTarifDesc(@RequestParam CategorieVehicle cat) {
+        return vehiculeService.findVehiculesByCategorieOrderByTarifDesc(cat);
+    }
+
+    @GetMapping("/jpql/ville")
+    public List<VehicleInfoDTO> findVehiculeInfoByVille(@RequestParam String ville) {
+        return vehiculeService.findVehiculeInfoByVille(ville);
+    }
+
+    @GetMapping("/jpql/above-average")
+    public List<Vehicle> findVehiculesAboveAverageTarif() {
+        return vehiculeService.findVehiculesAboveAverageTarif();
     }
 }

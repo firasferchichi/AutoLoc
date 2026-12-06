@@ -3,6 +3,7 @@ package AutoLoc.service;
 import AutoLoc.domain.CategorieVehicle;
 import AutoLoc.domain.StatutVehicle;
 import AutoLoc.domain.Vehicle;
+import AutoLoc.dto.VehicleInfoDTO;
 import AutoLoc.dto.VehiculeDTO;
 import java.math.BigDecimal;
 import java.util.List;
@@ -22,4 +23,9 @@ public interface IVehiculeService {
     List<Vehicle> rechercherParMarque(String marque);
     List<Vehicle> rechercherParTarifSuperieur(BigDecimal tarif);
     List<Vehicle> rechercherParVilleEtStatut(String ville, StatutVehicle statut);
+
+    // ===== JPQL =====
+    List<Vehicle> findVehiculesByCategorieOrderByTarifDesc(CategorieVehicle cat);
+    List<VehicleInfoDTO> findVehiculeInfoByVille(String ville);
+    List<Vehicle> findVehiculesAboveAverageTarif();
 }

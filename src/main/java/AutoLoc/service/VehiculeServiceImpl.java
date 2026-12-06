@@ -4,6 +4,7 @@ import AutoLoc.domain.CategorieVehicle;
 import AutoLoc.domain.Equipement;
 import AutoLoc.domain.StatutVehicle;
 import AutoLoc.domain.Vehicle;
+import AutoLoc.dto.VehicleInfoDTO;
 import AutoLoc.dto.VehiculeDTO;
 import AutoLoc.repository.EquipementRepository;
 import AutoLoc.repository.VehiculeRepository;
@@ -133,5 +134,22 @@ public class VehiculeServiceImpl implements IVehiculeService {
     @Override
     public List<Vehicle> rechercherParVilleEtStatut(String ville, StatutVehicle statut) {
         return vehiculeRepository.findByAgenceVilleAndStatut(ville, statut);
+    }
+
+    // ===== JPQL =====
+
+    @Override
+    public List<Vehicle> findVehiculesByCategorieOrderByTarifDesc(CategorieVehicle cat) {
+        return vehiculeRepository.findVehiculesByCategorieOrderByTarifDesc(cat);
+    }
+
+    @Override
+    public List<VehicleInfoDTO> findVehiculeInfoByVille(String ville) {
+        return vehiculeRepository.findVehiculeInfoByVille(ville);
+    }
+
+    @Override
+    public List<Vehicle> findVehiculesAboveAverageTarif() {
+        return vehiculeRepository.findVehiculesAboveAverageTarif();
     }
 }
