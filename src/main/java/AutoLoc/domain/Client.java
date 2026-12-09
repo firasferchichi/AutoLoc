@@ -20,13 +20,13 @@ public class Client {
     @Column(nullable = false, length = 50)
     private String prenom;
 
-    @Column(nullable = false, unique = true, length = 100)
+    @Column(unique = true, length = 100) // facultatif
     private String email;
 
-    @Column(nullable = false, length = 20)
+    @Column(length = 20) // facultatif
     private String telephone;
 
-    @Column(nullable = false, unique = true, length = 50)
+    @Column(unique = true, length = 50) // non fourni par le ClientRequestDto
     private String numPermis;
 
     @Column(nullable = false)
