@@ -3,6 +3,7 @@ package AutoLoc.service;
 import AutoLoc.domain.CategorieVehicle;
 import AutoLoc.domain.StatutVehicle;
 import AutoLoc.domain.Vehicle;
+import AutoLoc.dto.VehicleDTO;
 import AutoLoc.dto.VehicleInfoDTO;
 import AutoLoc.dto.VehiculeDTO;
 import java.math.BigDecimal;
@@ -28,4 +29,7 @@ public interface IVehiculeService {
     List<Vehicle> findVehiculesByCategorieOrderByTarifDesc(CategorieVehicle cat);
     List<VehicleInfoDTO> findVehiculeInfoByVille(String ville);
     List<Vehicle> findVehiculesAboveAverageTarif();
+
+    // ===== DTO + MapStruct =====
+    Vehicle addVehiculeWithDto(VehicleDTO dto);
 }

@@ -4,8 +4,10 @@ import AutoLoc.domain.CategorieVehicle;
 import AutoLoc.domain.Equipement;
 import AutoLoc.domain.StatutVehicle;
 import AutoLoc.domain.Vehicle;
+import AutoLoc.dto.VehicleDTO;
 import AutoLoc.dto.VehicleInfoDTO;
 import AutoLoc.dto.VehiculeDTO;
+import AutoLoc.mapper.VehicleMapper;
 import AutoLoc.repository.EquipementRepository;
 import AutoLoc.repository.VehiculeRepository;
 import jakarta.transaction.Transactional;
@@ -23,6 +25,7 @@ import java.time.LocalDateTime;
 public class VehiculeServiceImpl implements IVehiculeService {
 
     private final VehiculeRepository vehiculeRepository;
+    private final VehicleMapper vehicleMapper;
     private static final Logger log = LoggerFactory.getLogger(VehiculeServiceImpl.class);
 
     // Question 1 : Délai de 5s au démarrage, puis toutes les 60s (60000 ms)
@@ -151,5 +154,15 @@ public class VehiculeServiceImpl implements IVehiculeService {
     @Override
     public List<Vehicle> findVehiculesAboveAverageTarif() {
         return vehiculeRepository.findVehiculesAboveAverageTarif();
+    }
+
+    // ===== DTO + MapStruct =====
+
+    @Override
+    public Vehicle addVehiculeWithDto(VehicleDTO dto) {
+        // 1. Conversion DTO -> Entité avec le Mapper
+        Vehicle vehicle = vehicleMapper.toEntity(dto);
+        // 2. Sauvegarde de l'entité
+        return vehiculeRepository.save(vehicle);
     }
 }

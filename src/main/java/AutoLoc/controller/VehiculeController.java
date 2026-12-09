@@ -3,6 +3,7 @@ package AutoLoc.controller;
 import AutoLoc.domain.CategorieVehicle;
 import AutoLoc.domain.StatutVehicle;
 import AutoLoc.domain.Vehicle;
+import AutoLoc.dto.VehicleDTO;
 import AutoLoc.dto.VehicleInfoDTO;
 import AutoLoc.dto.VehiculeDTO;
 import AutoLoc.service.IVehiculeService;
@@ -98,5 +99,12 @@ public class VehiculeController {
     @GetMapping("/jpql/above-average")
     public List<Vehicle> findVehiculesAboveAverageTarif() {
         return vehiculeService.findVehiculesAboveAverageTarif();
+    }
+
+    // ===== DTO + MapStruct =====
+
+    @PostMapping("/add-dto")
+    public Vehicle addVehiculeWithDto(@RequestBody VehicleDTO dto) {
+        return vehiculeService.addVehiculeWithDto(dto);
     }
 }
